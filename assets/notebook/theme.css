@@ -70,7 +70,9 @@ body::before {
 	position: fixed;
 	inset: 0;
 	z-index: -1;
-	background: var(--desk-tex) 0 0 / var(--tex-size) repeat;
+	background:
+		url("coffee-desk.png") right -120px bottom 4vh / 470px no-repeat,
+		var(--desk-tex) 0 0 / var(--tex-size) repeat;
 	pointer-events: none;
 }
 
@@ -683,11 +685,6 @@ html.notebook-on .photo-carousel {
 }
 
 /* ---- Coffee stains: baked PNGs in a page corner, painted under the text ---- */
-#cv {
-	--stain: url("coffee-a.png");
-	--stain-pos: right -105px bottom -100px;
-	--stain-size: 400px;
-}
 #three {
 	--stain: url("coffee-b.png");
 	--stain-pos: right -85px top -75px;
@@ -735,7 +732,3 @@ html.notebook-on .photo-carousel {
 .blog-status { color: var(--ink-soft); font-style: italic; }
 .blog-more { margin: 1.6rem 0 0; font-size: .92rem; color: var(--ink-soft); }
 
-/* No empty corner to put it in on narrow or short screens: skip the CV stain there */
-@media (max-width: 720px), (max-height: 760px) {
-	#cv { --stain: none; }
-}
