@@ -1,0 +1,94 @@
+{
+  "sources": {
+    "romanbelaire": {
+      "name": "Roman Belaire",
+      "url": "https://romanbelaire.substack.com"
+    },
+    "takebackyourdata": {
+      "name": "Take Back Your Data",
+      "url": "https://takebackyourdata.substack.com"
+    }
+  },
+  "posts": [
+    {
+      "title": "AutoScientists Will Make Science Worse",
+      "link": "https://romanbelaire.substack.com/p/autoscientists-will-make-science",
+      "date": "2026-10-20T05:55:17Z",
+      "summary": "End-to-end research agents, even if perfected, dampen collaborative science.",
+      "image": null,
+      "source": "romanbelaire"
+    },
+    {
+      "title": "On the Rivalry of Data",
+      "link": "https://takebackyourdata.substack.com/p/on-the-rivalry-of-data",
+      "date": "2026-05-27T19:09:19Z",
+      "summary": "Data competes with itself and its peers, and its value is derived from its uniqueness.",
+      "image": "https://substackcdn.com/image/fetch/$s_!L0_W!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F0603847e-e29b-449a-943b-6bd74b48c950_640x640.jpeg",
+      "source": "takebackyourdata"
+    },
+    {
+      "title": "A/B Testing Is Human Subjects Research",
+      "link": "https://takebackyourdata.substack.com/p/ab-testing-is-human-subjects-research",
+      "date": "2026-05-14T20:34:42Z",
+      "summary": "One of the most normalized parts of software development only exists due to regulatory arbitrage.",
+      "image": "https://substackcdn.com/image/fetch/$s_!WQGz!,w_256,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1153f5a7-6efc-4c35-b825-c8c6d3c4f3ad_144x144.png",
+      "source": "takebackyourdata"
+    },
+    {
+      "title": "Dead Market Theory",
+      "link": "https://romanbelaire.substack.com/p/dead-market-theory",
+      "date": "2026-05-07T19:47:55Z",
+      "summary": "What happens when the economy no longer services humans?",
+      "image": null,
+      "source": "romanbelaire"
+    },
+    {
+      "title": "The Standard Objection: Why Would Google Ever Negotiate?",
+      "link": "https://takebackyourdata.substack.com/p/the-standard-objection-why-would",
+      "date": "2026-04-14T11:51:56Z",
+      "summary": "A rational business would never concede a strong position. Here's how data cooperatives incentivize negotiation.",
+      "image": "https://substackcdn.com/image/fetch/$s_!WQGz!,w_256,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1153f5a7-6efc-4c35-b825-c8c6d3c4f3ad_144x144.png",
+      "source": "takebackyourdata"
+    },
+    {
+      "title": "What is a Data Cooperative?",
+      "link": "https://takebackyourdata.substack.com/p/what-is-a-data-cooperative",
+      "date": "2026-03-31T13:58:45Z",
+      "summary": "Democratic solutions for data stewardship",
+      "image": "https://substackcdn.com/image/fetch/$s_!WQGz!,w_256,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1153f5a7-6efc-4c35-b825-c8c6d3c4f3ad_144x144.png",
+      "source": "takebackyourdata"
+    },
+    {
+      "title": "Data as Labor",
+      "link": "https://takebackyourdata.substack.com/p/data-as-labor",
+      "date": "2026-03-24T17:25:03Z",
+      "summary": "An analysis of the economic function of data.",
+      "image": "https://substackcdn.com/image/fetch/$s_!WQGz!,w_256,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1153f5a7-6efc-4c35-b825-c8c6d3c4f3ad_144x144.png",
+      "source": "takebackyourdata"
+    },
+    {
+      "title": "The Industrialization of The Internet",
+      "link": "https://romanbelaire.substack.com/p/the-industrialization-of-the-internet",
+      "date": "2026-03-23T13:32:01Z",
+      "summary": "Data Peasantry in the Modern Age",
+      "image": null,
+      "source": "romanbelaire"
+    },
+    {
+      "title": "You've Already Opted In",
+      "link": "https://romanbelaire.substack.com/p/youve-already-opted-in",
+      "date": "2026-03-13T17:01:31Z",
+      "summary": "How your data trains AI without your consent",
+      "image": null,
+      "source": "romanbelaire"
+    },
+    {
+      "title": "Your Data is Not Yours",
+      "link": "https://romanbelaire.substack.com/p/your-data-is-not-yours",
+      "date": "2026-03-03T09:51:42Z",
+      "summary": "Why personal data should be personal property",
+      "image": null,
+      "source": "romanbelaire"
+    }
+  ]
+}

@@ -1,231 +1,251 @@
-<!DOCTYPE HTML>
+<!DOCTYPE html>
 <!--
-	Hyperspace by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+	Field-notebook theme. Layout and original structure derived from
+	Hyperspace by HTML5 UP (html5up.net | @ajlkn), CCA 3.0 license (html5up.net/license).
+	Pages stack in a pinned "pad"; scrolling lifts the top page off. Without JS (or with
+	reduced motion) it falls back to a plain stack of sheets.
+	Blog posts come from data/blog.json, refreshed daily by .github/workflows/update-blog.yml.
 -->
-<html>
-	<head>
-		<meta charset="UTF-8">
-		<title>Roman Belaire</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<link rel="stylesheet" href="assets/css/carousel.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-		<link rel="preconnect" href="https://fonts.googleapis.com">
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
-	</head>
-	<body class="is-preload">
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Roman Belaire</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="assets/css/carousel.css">
+	<link rel="stylesheet" href="assets/notebook/theme.css">
+	<noscript><style>.blog-status { display: none; }</style></noscript>
+</head>
+<body>
 
-		<!-- Sidebar -->
-			<section id="sidebar">
-				<div class="inner">
-					<img src="images/me.jpg" alt="Profile Picture" style="border-radius: 50%; width: auto; max-width: 75%; height: auto; display: block; margin-right: 20px;">
-					<nav>
-						<ul>
-							<li><a href="#intro">Welcome</a></li>
-							<li><a href="#one">Research</a></li>
-							<li><a href="#two">Background</a></li>
-							<li><a href="#three">Get in touch</a></li>
-						</ul>
-					</nav>
-				</div>
-			</section>
+	<!-- Sidebar -->
+	<aside id="sidebar">
+		<img class="avatar" src="images/me.jpg" alt="Roman Belaire">
+		<nav aria-label="Sections">
+			<ul>
+				<li><a href="#intro" class="active">Welcome</a></li>
+				<li><a href="#one">Research</a></li>
+				<li><a href="#cv">Curriculum Vitae</a></li>
+				<li><a href="#writing">Writing</a></li>
+				<li><a href="#three">Get in touch</a></li>
+			</ul>
+		</nav>
+	</aside>
 
-		<!-- Wrapper -->
-			<div id="wrapper">
+	<main>
+		<div class="notebook" id="notebook">
+			<div class="notebook__stage">
+				<div class="notebook__board">
+					<div class="notebook__pages">
 
-				<!-- Intro -->
-					<section id="intro" class="wrapper style1 fullscreen fade-up">
-						<div class="inner">
-							<h1>Roman Belaire</h1>
-							<p>Currently doing a postdoc at Carnegie Mellon with Prof. Ramayya Krishnan and the <a href="https://www.cmu.edu/aimsec/">AIMSEC</a> lab, where I am pursuing the intersection of explainabilty, robustness, and governance of agent behavior. Recently finished my PhD at Singapore Management University, under Pradeep Varakantham and affiliated with the <a href="https://care-ai.smu.edu.sg/">CARE.ai lab</a>. My research concerns <b style="color:#664E4C">adversarial robustness in reinforcement learning</b>, and I also have interests in RL fundamentals, generalization, and AI safety. Lately I've been working on LLM attacks (prompting LLMs to cause harm) and defenses by characterizing them as hierarchical MDPs. I enjoy exercising, playing games, eating, and being in the ocean.</p>
+						<!-- 1 · Welcome -->
+						<section class="sheet sheet--center" id="intro" data-nav="intro">
+							<div class="sheet__scroll">
+								<h1>Roman Belaire</h1>
+								<p>Currently doing a postdoc at Carnegie Mellon with Prof. Ramayya Krishnan and the <a href="https://www.cmu.edu/aimsec/">AIMSEC</a> lab, where I am pursuing the intersection of explainability, robustness, and governance of AI agents and agent systems. Recently finished my PhD at Singapore Management University, under Pradeep Varakantham and affiliated with the <a href="https://care-ai.smu.edu.sg/">CARE.ai lab</a>. My research concerns <span class="accent">adversarial robustness in reinforcement learning</span> and <span class="accent">evaluating agent behavior</span>, and I am always thinking about RL fundamentals, generalization, and AI safety. Lately I've been working on adversarial agents and benchmark evolution with the lovely folks at <a href="https://www.cylab.cmu.edu/">CyLab</a>. I also enjoy exercising, playing games, eating, and being in the ocean.</p>
+								<p style="margin-bottom:0">
+									<a class="btn" href="https://www.github.com/romanbelaire">Github</a>
+									<a class="btn" href="https://www.linkedin.com/in/romanbelaire">LinkedIn</a>
+									<a class="btn" href="https://scholar.google.com/citations?user=krqx3fMAAAAJ&amp;hl=en&amp;inst=14102473421921925766">G.Scholar</a>
+								</p>
+							</div>
+						</section>
 
-							<a href="https://www.github.com/romanbelaire" class="button">Github</a> <a href="https://www.linkedin.com/in/romanbelaire" class="button">LinkedIn</a> <a href="https://scholar.google.com/citations?user=krqx3fMAAAAJ&hl=en&inst=14102473421921925766" class="button">G.Scholar</a>
-
-
-						</div>
-					</section>
-<!-------one----->
-					<section id="one" class="wrapper style2 spotlights">
-						<section>
-						<div class="content">
-							<div class="inner">
+						<!-- 2 · Research -->
+						<section class="sheet" id="one" data-nav="one">
+							<div class="sheet__scroll">
 								<h2>Research</h2>
-								<p><ul>
-									<li><b>Regret-Based Defense in Adversarial Reinforcement Learning (<a href="ccer.html">project page</a>)</b> <span style="float:right;"><a href="https://arxiv.org/abs/2302.06912">AAMAS 2024 (Arxiv)</a></span></li>
-								</br>
-									By optimizing a novel form of regret, we train RL agents that are more robust than previous robustly trained value-optimizing agents. Our regret notion, CCER, provides a scalable, transferrable way to compute adversarial cumulative regret for actions across time steps.
-								</br>
-									<li><b>On Minimizing Adversarial Counterfactual Error in Robust Reinforcement Learning (<a href="acoe.html">project page</a>)</b><span style="float:right;"><a href="https://arxiv.org/abs/2406.04724">ICLR 2025 (Arxiv)</a></span> </li>
-								</br>
-									We progress the formulation of observation-adversarial RL by recognizing its true structure&#8212;a POMDP. Leveraging this fact, our proposed methods achieve SOTA performance across all adversarial RL benchmarks.
-								</br>
-									<li><b>Hierarchical Red-Teaming for Large Language Models</b> <span style="float:right;"><a href="https://arxiv.org/abs/2508.04451">Preprint</a></span> </li>
-								</br>
-									We train LLMs to autonomously discover toxicity vulnerabilities in target LLMs through natural dialogue. We employ a hierarchical setup: one policy suggests a strategy and a second policy generates adversarial text according to the strategy. We achieve SOTA attacks on standard datasets, in addition to providing the first principled RL framework in this domain.
-							</p></ul>
-							I am also proud to have participated as reviewer at the following venues: ICLR 2025, AAAI 2026, AAAI 2026: AI for Social Impact Track, ICLR 2026, ACL 2026, ICAPS 2026, Neurips 2026, IEEE Transactions on Dependable and Secure Computing (Journal).
-							</div>
-						</div>
-					</section>
-					</section>
 
-				<!-- two -->
-					<section id="two" class="wrapper style2 spotlights">
-						<section>
-							<a class="image"><img src="images/titans.jpg" alt="" data-position="center center" /></a>
-							<div class="content">
-								<div class="inner">
-									<h2>Academic</h2>
-									<p>
-										<h4>Carnegie Mellon University <span style="float:right;">Pittsburgh, Pennsylvania</span></h4>
-																			<h5>Postdoc<span style="float:right;">July 2026 -</span></h5>
-									<p>
-										<h4>Singapore Management University <span style="float:right;">Singapore</span></h4>
-																			<h5>Doctor of Philosophy in Computer Science <span style="float:right;">May 2026</span></h5>
-																			<h5>Presidential Doctoral Fellowship recipient, AY2024-25</h5>
-									</p>
-									<p>
-										<h4>California State University, Fullerton <span style="float:right;">Fullerton, California</span></h4>
-	                                    <h5>Bachelor of Science in Computer Science <span style="float:right;">May 2020</span></h5>
-									</p>
+								<article class="entry">
+									<div class="entry-head">
+										<h3>Red Teaming Dialogue With Hierarchical Reinforcement Learning</h3>
+										<a class="stamp" href="https://arxiv.org/abs/2508.04451">NeurIPS 2026</a>
+									</div>
+									<p>We train LLMs to autonomously discover toxicity vulnerabilities in target LLMs through natural dialogue. We employ a hierarchical setup: one policy suggests a strategy and a second policy generates adversarial text according to the strategy. We achieve SOTA attacks on standard datasets, in addition to providing the first principled RL framework in this domain.</p>
+								</article>
+
+								<article class="entry">
+									<div class="entry-head">
+										<h3>On Minimizing Adversarial Counterfactual Error in Robust Reinforcement Learning (<a href="acoe.html">project page</a>)</h3>
+										<a class="stamp" href="https://arxiv.org/abs/2406.04724">ICLR 2025</a>
+									</div>
+									<p>We progress the formulation of observation-adversarial RL by recognizing its true structure&mdash;a POMDP. Leveraging this fact, our proposed methods achieve SOTA performance across all adversarial RL benchmarks.</p>
+								</article>
+
+								<article class="entry">
+									<div class="entry-head">
+										<h3>Regret-Based Defense in Adversarial Reinforcement Learning (<a href="ccer.html">project page</a>)</h3>
+										<a class="stamp" href="https://arxiv.org/abs/2302.06912">AAMAS 2024</a>
+									</div>
+									<p>By optimizing a novel form of regret, we train RL agents that are more robust than previous robustly trained value-optimizing agents. Our regret notion, CCER, provides a scalable, transferrable way to compute adversarial cumulative regret for actions across time steps.</p>
+								</article>
+
+								<p class="fine">I am also proud to have participated as reviewer at the following venues: ICLR 2025, AAAI 2026, AAAI 2026: AI for Social Impact Track, ICLR 2026, ACL 2026, ICAPS 2026, NeurIPS 2026, ICLR 2027, AAAI 2027, AAAI 2027: AI for Social Impact Track, IEEE Transactions on Dependable and Secure Computing (Journal).</p>
+							</div>
+						</section>
+
+						<!-- 3 · Curriculum Vitae -->
+						<section class="sheet" id="cv" data-nav="cv">
+							<div class="sheet__scroll">
+								<h2>Curriculum Vitae</h2>
+								<div class="cols">
+									<div>
+										<h3 class="label">Academic</h3>
+
+										<div class="item">
+											<div class="row"><span class="what">Carnegie Mellon University</span><span class="lead"></span><span class="where">Pittsburgh, Pennsylvania</span></div>
+											<div class="row"><span class="sub">Postdoc</span><span class="lead"></span><span class="when">July 2026 &ndash;</span></div>
+										</div>
+
+										<div class="item">
+											<div class="row"><span class="what">Singapore Management University</span><span class="lead"></span><span class="where">Singapore</span></div>
+											<div class="row"><span class="sub">Doctor of Philosophy in Computer Science</span><span class="lead"></span><span class="when">May 2026</span></div>
+											<p class="sub">Presidential Doctoral Fellowship recipient, AY2024-25</p>
+										</div>
+
+										<div class="item">
+											<div class="row"><span class="what">California State University, Fullerton</span><span class="lead"></span><span class="where">California</span></div>
+											<div class="row"><span class="sub">Bachelor of Science in Computer Science</span><span class="lead"></span><span class="when">May 2020</span></div>
+										</div>
+									</div>
+
+									<div>
+										<h3 class="label">Related Industry</h3>
+
+										<div class="item">
+											<div class="row"><span class="what">American Express</span><span class="lead"></span><span class="when">May&ndash;Aug 2024</span></div>
+											<p class="sub">Ph.D. Data Scientist Intern (Risk Research), Singapore</p>
+										</div>
+										<div class="item">
+											<div class="row"><span class="what">Toshiba America Business Solutions</span><span class="lead"></span><span class="when">May&ndash;Aug 2021</span></div>
+											<p class="sub">Associate Software Engineer, Lake Forest, California</p>
+										</div>
+										<div class="item">
+											<div class="row"><span class="what">California State University, Fullerton</span><span class="lead"></span><span class="when">Jan&ndash;Sep 2019</span></div>
+											<p class="sub">Machine Learning Engineer, Fullerton, California</p>
+										</div>
+
+										<a class="btn" href="files/Resume.pdf" download="Resume.pdf">Download PDF</a>
+									</div>
 								</div>
 							</div>
 						</section>
-						<section>
-							<a class="image"><img src="images/header.jpg" alt="" data-position="top center" /></a>
-							<div class="content">
-								<div class="inner">
-									<h2>Related Industry</h2>
-									<p><ul>
-										<li><b>Ph.D. Data Scientist Intern (Risk Research):</b> American Express <span style="float:right;">May 2024-August 2024</span></br>Singapore</li>
-									</br>
-										<li><b>Associate Software Engineer:</b> Toshiba America Business Solutions <span style="float:right;">May 2021-August 2021</span></br>Lake Forest, California</li>
-									</br>
-										<li><b>Machine Learning Engineer:</b> California State University, Fullerton <span style="float:right;">January 2019-September 2019</span></br>Fullerton, California</li>
-									</br>
-									</p>
-									<ul class="actions">
-										<li><a href="files/Belaire_Resume.pdf" download="Resume.pdf" class="button">Curriculum Vitae</a></li>
-									</ul>
+
+						<!-- 4 · Part-time Sea Creature (lives under the Curriculum Vitae tab) -->
+						<section class="sheet" id="sea" data-nav="cv">
+							<div class="sheet__scroll">
+								<h2>Part-time Sea Creature</h2>
+								<div class="split">
+									<p style="margin:0">I love my work, but few are surprised to hear my true passion is the ocean. I try to schedule 1-2 dive trips per year, and I have aspirations to take and share some high-quality underwater photographs. Until then, here are a few favorites that I've taken:</p>
+									<figure class="print" style="margin:0">
+										<img src="images/profile1.jpeg" alt="Roman, diving">
+									</figure>
+								</div>
+
+								<div class="photo-carousel" data-autoplay="7000" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Underwater photography">
+									<div class="photo-carousel__viewport">
+										<div class="photo-carousel__stage">
+											<figure class="photo-carousel__slide" data-state="active">
+												<img src="images/crab.jpg" alt="A fuzzy Orangutan Crab tucked into a crop of Bubble Coral" />
+												<figcaption>
+													<span class="pc-desc">A fuzzy Orangutan Crab tucked into a crop of Bubble Coral.</span>
+													<span class="pc-loc">Mabul, Malaysia</span>
+												</figcaption>
+											</figure>
+											<figure class="photo-carousel__slide" data-state="next">
+												<img src="images/nemo.jpg" alt="A Clownfish in its skylit anemone home, interior of the Liberty Wreck" />
+												<figcaption>
+													<span class="pc-desc">A Clownfish in its skylit anemone home. Interior of the Liberty Wreck.</span>
+													<span class="pc-loc">Bali, Indonesia</span>
+												</figcaption>
+											</figure>
+											<figure class="photo-carousel__slide" data-state="hidden">
+												<img src="images/coral.jpg" alt="Coral close-up" />
+												<figcaption>
+													<span class="pc-desc">Coral close-up.</span>
+													<span class="pc-loc">Tulamben, Bali, Indonesia</span>
+												</figcaption>
+											</figure>
+											<figure class="photo-carousel__slide" data-state="hidden">
+												<img src="images/eel.jpg" alt="Spotted eel and banded shrimp" />
+												<figcaption>
+													<span class="pc-desc">Spotted eel and banded shrimp.</span>
+													<span class="pc-loc">Dhangethi lagoon, Maldives</span>
+												</figcaption>
+											</figure>
+											<figure class="photo-carousel__slide" data-state="hidden">
+												<img src="images/ghost.jpg" alt="Pipefish" />
+												<figcaption>
+													<span class="pc-desc">Pipefish.</span>
+													<span class="pc-loc">Dhangethi lagoon, Maldives</span>
+												</figcaption>
+											</figure>
+										</div>
+										<button type="button" class="photo-carousel__arrow photo-carousel__arrow--prev" aria-label="Previous photo">
+											<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+										</button>
+										<button type="button" class="photo-carousel__arrow photo-carousel__arrow--next" aria-label="Next photo">
+											<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+										</button>
+									</div>
+									<div class="photo-carousel__dots" role="tablist" aria-label="Select photo"></div>
 								</div>
 							</div>
 						</section>
-						<section>
-							<a class="image"><img src="images/profile1.jpeg" alt="" data-position="25% 25%" /></a>
-							<div class="content">
-								<div class="inner">
-									<h2>Part-time Sea Creature</h2>
-									<p>I love my work, but few are surprised to hear my true passion is the ocean. I try to schedule 1-2 dive trips per year, and I have aspirations to take and share some high-quality underwater photographs. Until then, here are a few favorites that I've taken:</p>
+
+						<!-- 5 · Writing (pulled from both Substacks via data/blog.json) -->
+						<section class="sheet" id="writing" data-nav="writing">
+							<div class="sheet__scroll">
+								<h2>Writing</h2>
+								<p>Essays from my two Substacks, <a href="https://romanbelaire.substack.com">Roman Belaire</a> and <a href="https://takebackyourdata.substack.com">Take Back Your Data</a>, mostly about the economics, social effects, and socioeconomics of AI.</p>
+								<div class="blog-filter" role="group" aria-label="Filter posts" hidden></div>
+								<div id="blog-list" data-src="data/blog.json" aria-live="polite">
+									<p class="blog-status">Loading posts&hellip;</p>
 								</div>
 							</div>
 						</section>
-						<div class="photo-carousel" data-autoplay="6000" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Underwater photography">
-							<div class="photo-carousel__viewport">
-								<div class="photo-carousel__stage">
-									<figure class="photo-carousel__slide" data-state="active">
-										<img src="images/crab.jpg" alt="A fuzzy Orangutan Crab tucked into a crop of Bubble Coral" />
-										<figcaption>
-											<span class="pc-desc">A fuzzy Orangutan Crab tucked into a crop of Bubble Coral.</span>
-											<span class="pc-loc">Mabul, Malaysia</span>
-										</figcaption>
-									</figure>
-									<figure class="photo-carousel__slide" data-state="next">
-										<img src="images/nemo.jpg" alt="A Clownfish in its skylit anemone home, interior of the Liberty Wreck" />
-										<figcaption>
-											<span class="pc-desc">A Clownfish in its skylit anemone home. Interior of the Liberty Wreck.</span>
-											<span class="pc-loc">Bali, Indonesia</span>
-										</figcaption>
-									</figure>
-									<figure class="photo-carousel__slide" data-state="hidden">
-										<img src="images/coral.jpg" alt="Coral close-up" />
-										<figcaption>
-											<span class="pc-desc">Coral close-up.</span>
-											<span class="pc-loc">Tulamben, Bali, Indonesia</span>
-										</figcaption>
-									</figure>
-									<figure class="photo-carousel__slide" data-state="hidden">
-										<img src="images/eel.jpg" alt="Spotted eel and banded shrimp" />
-										<figcaption>
-											<span class="pc-desc">Spotted eel and banded shrimp.</span>
-											<span class="pc-loc">Dhangethi lagoon, Maldives</span>
-										</figcaption>
-									</figure>
-									<figure class="photo-carousel__slide" data-state="hidden">
-										<img src="images/ghost.jpg" alt="Ghost pipefish" />
-										<figcaption>
-											<span class="pc-desc">Pipefish.</span>
-											<span class="pc-loc">Dhangethi lagoon, Maldives</span>
-										</figcaption>
-									</figure>
+
+						<!-- 6 · Get in touch -->
+						<section class="sheet sheet--center" id="three" data-nav="three">
+							<div class="sheet__scroll">
+								<h2>Get in touch</h2>
+								<p>If you want to collaborate, have a question, or just want to say hi, you can contact me through the links below.</p>
+								<div class="contact">
+									<div>
+										<h3>Located</h3>
+										<p>Brea, California &rarr; Singapore</p>
+									</div>
+									<div>
+										<h3>Email</h3>
+										<p>romanbelaire at gmail dot com</p>
+									</div>
+									<div>
+										<h3>Connect @romanbelaire</h3>
+										<p>
+											<a href="https://www.github.com/romanbelaire">GitHub</a> &middot;
+											<a href="https://www.linkedin.com/in/romanbelaire">LinkedIn</a> &middot;
+											<a href="https://romanbelaire.substack.com">Substack</a>
+										</p>
+									</div>
 								</div>
-								<button type="button" class="photo-carousel__arrow photo-carousel__arrow--prev" aria-label="Previous photo">
-									<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-								</button>
-								<button type="button" class="photo-carousel__arrow photo-carousel__arrow--next" aria-label="Next photo">
-									<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-								</button>
+								<p class="colophon">&copy; Roman Belaire. All rights reserved. &nbsp;&middot;&nbsp; Design derived from: <a href="http://html5up.net">HTML5 UP</a></p>
 							</div>
-							<div class="photo-carousel__dots" role="tablist" aria-label="Select photo"></div>
-						</div>
+						</section>
 
-					</section>
-
--->
-				<!-- Three -->
-					<section id="three" class="wrapper style1 fade-up">
-						<div class="inner">
-							<h2>Get in touch</h2>
-							<p>If you want to collaborate, have a question, or just want to say hi, you can contact me through the links below.</p>
-								<section>
-									<ul class="contact">
-										<li>
-											<h3>Located</h3>
-											<span>Brea, California &rarr; Singapore</span>
-										</li>
-										<li>
-											<h3>Email</h3>
-											<a href="#">romanbelaire at gmail dot com</a>
-										</li>
-										<li>
-											<h3>Connect @romanbelaire</h3>
-											<ul class="icons">
-												<li><a href="https://www.github.com/romanbelaire" class="fa-github"><span class="label">GitHub</span></a></li>
-												<li><a href="https://www.linkedin.com/in/romanbelaire" class="fa-linkedin"><span class="label">LinkedIn</span></a></li>
-												<li><a href="https://romanbelaire.substack.com" class='fa-bookmark'><span class="label">Substack</span></a></li>
-											</ul>
-										</li>
-									</ul>
-								</section>
-							<!--</div>-->
-						</div>
-					</section>
-
-			</div>
-
-		<!-- Footer -->
-			<footer id="footer" class="wrapper style1-alt">
-				<div class="inner">
-					<ul class="menu">
-						<li>&copy; Roman Belaire. All rights reserved.</li><li>Design derived from: <a href="http://html5up.net">HTML5 UP</a></li>
-					</ul>
+					</div>
 				</div>
-			</footer>
+			</div>
+		</div>
+	</main>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-			<script src="assets/js/carousel.js"></script>
-			<script language="JavaScript" src="assets/js//gen_validatorv31.js" type="text/javascript"></script>
+	<footer>
+		&copy; Roman Belaire. All rights reserved. &nbsp;&middot;&nbsp; Design derived from: <a href="http://html5up.net">HTML5 UP</a>
+	</footer>
 
-
-	</body>
+	<script src="assets/js/carousel.js"></script>
+	<script src="assets/notebook/blog.js"></script>
+	<script src="assets/notebook/notebook.js"></script>
+</body>
 </html>
