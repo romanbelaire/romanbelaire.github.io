@@ -70,9 +70,16 @@ body::before {
 	position: fixed;
 	inset: 0;
 	z-index: -1;
-	background:
-		url("coffee-desk.png") right -120px bottom 4vh / 470px no-repeat,
-		var(--desk-tex) 0 0 / var(--tex-size) repeat;
+	background-color: #e4d2b0;
+	background-image:
+		url("coffee-desk.png"),
+		url("seasia-map.svg");
+	background-repeat: no-repeat, no-repeat;
+	/* Chart is framed so the Malay Peninsula sits in the left margin and the Philippines in the right. */
+	background-position:
+		right -120px bottom 4vh,
+		calc(var(--sidebar-w) - (100vw - var(--sidebar-w)) * 0.189) 34%;
+	background-size: 470px, calc((100vw - var(--sidebar-w)) * 1.47) auto;
 	pointer-events: none;
 }
 
@@ -523,6 +530,11 @@ footer a { color: inherit; border-bottom-color: rgba(244, 240, 226, .4); }
 	}
 
 	main, footer { margin-left: 0; }
+
+	body::before {
+		background-position: right -80px bottom 2vh, 46% 42%;
+		background-size: 340px, cover;
+	}
 	main { padding: 2rem 1.25rem .5rem; }
 }
 
@@ -611,7 +623,6 @@ html.notebook-on .sheet {
 	overflow: hidden;
 	border-radius: 3px;
 	transform-origin: 50% 100%;
-	will-change: transform;
 	background-color: var(--paper);
 	background-image: var(--stain, none), var(--page-tex);
 	background-position: var(--stain-pos, 0 0), 0 0;
@@ -642,7 +653,6 @@ html.notebook-on .sheet::after {
 	z-index: 3;
 	background: #2a1d14;
 	opacity: var(--shade, 0);
-	will-change: opacity;
 	pointer-events: none;
 }
 
@@ -651,7 +661,6 @@ html.notebook-on .sheet__scroll {
 	position: relative;
 	min-height: 100%;
 	padding: 3rem 3.25rem 4rem;
-	will-change: transform;
 }
 
 html.notebook-on .sheet--center .sheet__scroll {

@@ -54,6 +54,9 @@
 	var total = 0, H = 0, pinStart = 0, slide = 0, dwell = 0;
 
 	var cur = -1, activeId = null, liftState = [];
+	var painted = sheets.map(function () {
+		return { vis: '', transform: '', shade: '', cTransform: '', cOpacity: '' };
+	});
 
 	function clamp(v, a, b) { return Math.min(Math.max(v, a), b); }
 
@@ -61,6 +64,24 @@
 		if (liftState[k] === v) return;
 		liftState[k] = v;
 		sheets[k].style.setProperty('--lift', v);
+	}
+
+	function paint(k, vis, transform, shade, cTransform, cOpacity) {
+		var p = painted[k];
+		var sheet = sheets[k];
+		var content = inners[k];
+		if (p.vis !== vis) {
+			p.vis = vis;
+			sheet.style.visibility = vis;
+			var layer = vis === 'hidden' ? 'auto' : 'transform';
+			sheet.style.willChange = layer;
+			content.style.willChange = layer;
+		}
+		if (vis === 'hidden') return;
+		if (p.transform !== transform) { p.transform = transform; sheet.style.transform = transform; }
+		if (p.shade !== shade) { p.shade = shade; sheet.style.setProperty('--shade', shade); }
+		if (p.cTransform !== cTransform) { p.cTransform = cTransform; content.style.transform = cTransform; }
+		if (p.cOpacity !== cOpacity) { p.cOpacity = cOpacity; content.style.opacity = cOpacity; }
 	}
 	function scrollY() { return window.pageYOffset || document.documentElement.scrollTop || 0; }
 
@@ -119,39 +140,43 @@
 		var se = s * s * (3 - 2 * s); // smoothstep
 
 		for (var k = 0; k < n; k++) {
-			var sheet = sheets[k], content = inners[k];
-
 			if (k < i) {
-				sheet.style.visibility = 'hidden';
+				paint(k, 'hidden');
 				continue;
 			}
 
 			if (k === i) {
 				var dir = k % 2 ? 1 : -1;
-				sheet.style.visibility = 'visible';
-				sheet.style.transform =
+				paint(
+					k,
+					'visible',
 					'translate3d(' + (dir * se * 30).toFixed(1) + 'px,' + (-se * (H + 160)).toFixed(1) + 'px,0) ' +
-					'rotate(' + (dir * se * 5).toFixed(2) + 'deg)';
+						'rotate(' + (dir * se * 5).toFixed(2) + 'deg)',
+					'0',
+					'translate3d(0,' + (-inner).toFixed(1) + 'px,0)',
+					'1'
+				);
 				setLift(k, '0.6');
-				sheet.style.setProperty('--shade', '0');
-				content.style.transform = 'translate3d(0,' + (-inner).toFixed(1) + 'px,0)';
-				content.style.opacity = '1';
 				continue;
 			}
 
 			// pages beneath: depth falls from (k - i) toward 0 as the top page lifts off
 			var depth = (k - i) - s;
 			if (depth > 3.001) {
-				sheet.style.visibility = 'hidden';
+				paint(k, 'hidden');
 				continue;
 			}
-			sheet.style.visibility = 'visible';
-			sheet.style.transform = 'translate3d(0,' + (Math.min(depth, 3) * 6).toFixed(2) + 'px,0)';
+			var shown = Math.min(depth, 3);
+			paint(
+				k,
+				'visible',
+				'translate3d(0,' + (shown * 6).toFixed(2) + 'px,0)',
+				(Math.round(shown * 0.045 * 20) / 20).toFixed(2),
+				'translate3d(0,0,0)',
+				clamp((0.7 - depth) / 0.7, 0, 1).toFixed(2)
+			);
 			// shadow steps once instead of animating: re-blurring a page-sized shadow every frame is what lags
 			setLift(k, depth < 0.5 ? '0.6' : '0.12');
-			sheet.style.setProperty('--shade', (Math.min(depth, 3) * 0.045).toFixed(3));
-			content.style.transform = 'translate3d(0,0,0)';
-			content.style.opacity = clamp((0.7 - depth) / 0.7, 0, 1).toFixed(3);
 		}
 
 		// only the top page is interactive / focusable
