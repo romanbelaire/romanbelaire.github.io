@@ -75,11 +75,13 @@ body::before {
 		url("coffee-desk.png"),
 		url("tolkien-seasia.png");
 	background-repeat: no-repeat, no-repeat;
-	/* Fixed chart size, pinned with the coffee ring so the stain stays on the same water. */
+	/* Pinned to the right and bottom so the coffee stays on the same water.
+	   2420px is the framing on a normal screen. Wider or taller windows grow the
+	   chart from that corner, so the empty paper does not open up beside it. */
 	background-position:
 		right -120px bottom 43px,
 		right -462px bottom -211px;
-	background-size: 470px, 2420px auto;
+	background-size: 470px, max(2420px, calc(100vw + 462px), calc((100vh + 211px) * 1800 / 1100)) auto;
 	pointer-events: none;
 }
 
