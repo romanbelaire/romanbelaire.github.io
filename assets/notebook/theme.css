@@ -70,16 +70,16 @@ body::before {
 	position: fixed;
 	inset: 0;
 	z-index: -1;
-	background-color: #e4d2b0;
+	background-color: #e2d0aa;
 	background-image:
 		url("coffee-desk.png"),
-		url("seasia-map.svg");
+		url("tolkien-seasia.png");
 	background-repeat: no-repeat, no-repeat;
-	/* Chart is framed so the Malay Peninsula sits in the left margin and the Philippines in the right. */
+	/* Fixed chart size, pinned with the coffee ring so the stain stays on the same water. */
 	background-position:
-		right -120px bottom 4vh,
-		calc(var(--sidebar-w) - (100vw - var(--sidebar-w)) * 0.189) 34%;
-	background-size: 470px, calc((100vw - var(--sidebar-w)) * 1.47) auto;
+		right -120px bottom 43px,
+		right -462px bottom -211px;
+	background-size: 470px, 2420px auto;
 	pointer-events: none;
 }
 
@@ -530,11 +530,6 @@ footer a { color: inherit; border-bottom-color: rgba(244, 240, 226, .4); }
 	}
 
 	main, footer { margin-left: 0; }
-
-	body::before {
-		background-position: right -80px bottom 2vh, 46% 42%;
-		background-size: 340px, cover;
-	}
 	main { padding: 2rem 1.25rem .5rem; }
 }
 
